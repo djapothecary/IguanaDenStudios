@@ -1,120 +1,168 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { Architecture } from './components/Architecture.tsx'
+import { IguanaEye } from './components/IguanaEye.tsx'
+import { jobs, links, projects, skills } from './content.ts'
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
 
-      <div className="ticks"></div>
+      <header className="site-header wrap">
+        <a className="brand" href="#top">
+          Iguana Den Studios
+        </a>
+        <nav aria-label="Main">
+          <a href="#reason">ReasonMCP</a>
+          <a href="#work">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#about">About</a>
+        </nav>
+      </header>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
+      <main id="main">
+        <section className="hero wrap" id="top">
+          <div className="hero-text">
+            <p className="who">David Waidmann, Enterprise AI Architect</p>
+            <h1>Enterprise{'\u00a0'}C# for AI that has to behave.</h1>
+            <p className="lead">
+              I design .NET platforms that put AI to work inside firm limits: typed, tested and
+              under your control. More than 15 years in software, from airlines to national labs.
+            </p>
+            <div className="actions">
+              <a className="button primary" href={links.email}>
+                Email David
               </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
+              <a className="button" href={links.linkedin}>
+                LinkedIn
               </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
+              <a className="button" href={links.github}>
                 GitHub
               </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+            </div>
+          </div>
+          <IguanaEye />
+        </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+        <section className="reason" id="reason">
+          <div className="wrap">
+            <h2>ReasonMCP</h2>
+            <p className="lead">
+              An open-source demonstration of what C# and AI can do together: a Model Context
+              Protocol server that gives coding assistants real knowledge of a codebase, using
+              models that run on your own machine.
+            </p>
+
+            <Architecture />
+
+            <div className="decisions">
+              <div>
+                <h3>Local by design</h3>
+                <p>
+                  Chat and embeddings both go to Ollama on the same machine. Source code never has
+                  to leave it, and there is no cloud subscription to pay for.
+                </p>
+              </div>
+              <div>
+                <h3>Code is read as code</h3>
+                <p>
+                  Roslyn splits C# along its syntax tree, so search returns whole methods and types
+                  instead of arbitrary slices of text.
+                </p>
+              </div>
+              <div>
+                <h3>Limits live outside the model</h3>
+                <p>
+                  Each agent gets a fixed list of tools, and file access is sandboxed to approved
+                  folders. A prompt can’t talk its way past either.
+                </p>
+              </div>
+            </div>
+
+            <p className="aside">
+              The name comes from <cite>Snow Crash</cite>, where Reason is the argument you reach
+              for when all the others have failed.
+            </p>
+            <a className="button primary" href={links.reason}>
+              Read the code
+            </a>
+          </div>
+        </section>
+
+        <section className="wrap" id="work">
+          <h2>More projects</h2>
+          <div className="projects">
+            {projects.map((p) => (
+              <article key={p.name}>
+                <h3>{p.name}</h3>
+                <p>{p.summary}</p>
+                <p className="stack">{p.stack}</p>
+                <p className="project-links">
+                  {p.links.map((l) => (
+                    <a key={l.href} href={l.href}>
+                      {l.label}
+                    </a>
+                  ))}
+                </p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="wrap" id="experience">
+          <h2>Experience</h2>
+          <ol className="jobs">
+            {jobs.map((j) => (
+              <li key={j.company}>
+                <p className="dates">{j.dates}</p>
+                <div>
+                  <h3>{j.company}</h3>
+                  <p className="role">{j.role}</p>
+                  <ul>
+                    {j.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <h2 id="skills">Skills</h2>
+          <dl className="skills">
+            {skills.map((s) => (
+              <div key={s.area}>
+                <dt>{s.area}</dt>
+                <dd>{s.items}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section className="wrap about" id="about">
+          <h2>Why “Iguana Den”?</h2>
+          <p>
+            I used to keep a breeding pair of <i lang="la">Cyclura cornuta</i>, the rhinoceros
+            iguana. He was Rocky, because he was a rock iguana. She was Fluffy, because she was
+            not.
+          </p>
+          <p>The studio is named for them, and the eye at the top of this page is theirs.</p>
+        </section>
+      </main>
+
+      <footer className="wrap">
+        <p>Hiring for enterprise .NET or AI architecture? I’d like to hear about it.</p>
+        <div className="actions">
+          <a className="button primary" href={links.email}>
+            Email David
+          </a>
+          <a className="button" href={links.linkedin}>
+            LinkedIn
+          </a>
+        </div>
+        <p className="fine">Iguana Den Studios, Santa Fe, New Mexico</p>
+      </footer>
     </>
   )
 }
