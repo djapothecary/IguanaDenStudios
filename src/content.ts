@@ -18,7 +18,7 @@ export const projects: Project[] = [
   {
     name: 'The Refinery and PawsPals',
     summary:
-      'The Refinery is a headless .NET matching engine, and PawsPals is the consumer app built on it. The engine is packaged separately with NuGet, so other apps can reuse it. It ranks candidates with an optimal-stopping rule and handles location with NetTopologySuite.',
+      'The Refinery is a set of headless .NET libraries for social apps: accounts, messaging, local AI chat, and a matcher built on the 37% optimal-stopping rule. PawsPals, an app for dog owners, is built on it and adds its own pet profiles. Both are works in progress.',
     stack: 'C#, .NET, EF Core, NetTopologySuite, React',
     links: [
       { label: 'Refinery code', href: 'https://github.com/djapothecary/Refinery' },
@@ -50,7 +50,7 @@ export const jobs: Job[] = [
     dates: '2015 – Present',
     points: [
       'Built and open-sourced ReasonMCP, a multi-agent MCP server in .NET that runs on local models.',
-      'Built The Refinery, a reusable .NET matching engine, and PawsPals on top of it.',
+      'Built The Refinery, a set of reusable .NET libraries for social apps, and PawsPals on top of it.',
     ],
   },
   {

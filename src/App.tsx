@@ -30,6 +30,7 @@ function App() {
               I design .NET platforms that put AI to work inside firm limits: typed, tested and
               under your control. More than 15 years in software, from airlines to national labs.
             </p>
+            <p className="open-to">Open to full-time and contract roles.</p>
             <div className="actions">
               <a className="button primary" href={links.email}>
                 Email David
@@ -152,7 +153,7 @@ function App() {
       </main>
 
       <footer className="wrap">
-        <p>Hiring for enterprise .NET or AI architecture? I’d like to hear about it.</p>
+        <p>Hiring for enterprise .NET or AI architecture, full-time or contract? I’d like to hear about it.</p>
         <div className="actions">
           <a className="button primary" href={links.email}>
             Email David

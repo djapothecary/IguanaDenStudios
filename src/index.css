@@ -165,7 +165,12 @@ main > .hero {
 
 .hero .lead {
   max-width: 34rem;
-  margin-block: 1.5rem 2rem;
+  margin-block: 1.5rem 1rem;
+}
+
+.open-to {
+  margin-bottom: 2rem;
+  font-weight: 500;
 }
 
 .eye {
