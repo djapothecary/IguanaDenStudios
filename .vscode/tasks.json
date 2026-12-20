@@ -1,0 +1,58 @@
+{
+  "version": "2.0.0",
+  "options": {
+    "cwd": "${workspaceFolder}"
+  },
+  "tasks": [
+    {
+      // Started by F5. Keeps running afterwards, so the next F5 is quick.
+      "label": "dev server",
+      "type": "shell",
+      "command": "npm run dev -- --port 5173 --strictPort",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "vite",
+        "fileLocation": "absolute",
+        "pattern": { "regexp": "^__unused__(.*)$", "file": 1, "location": 1, "message": 1 },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "restarting",
+          "endsPattern": "ready in|server restarted"
+        }
+      },
+      "presentation": { "panel": "dedicated", "reveal": "silent" }
+    },
+    {
+      // Ctrl+Shift+B: type-check, bundle and pre-render into dist/
+      "label": "build",
+      "type": "shell",
+      "command": "npm run build",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": { "base": "$tsc", "fileLocation": ["relative", "${workspaceFolder}"] }
+    },
+    {
+      "label": "lint",
+      "type": "shell",
+      "command": "npm run lint",
+      "problemMatcher": "$eslint-stylish"
+    },
+    {
+      "label": "preview production build",
+      "type": "shell",
+      "command": "npm run preview -- --port 4173 --strictPort",
+      "dependsOn": "build",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "vite-preview",
+        "fileLocation": "absolute",
+        "pattern": { "regexp": "^__unused__(.*)$", "file": 1, "location": 1, "message": 1 },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "vite preview",
+          "endsPattern": "Local"
+        }
+      },
+      "presentation": { "panel": "dedicated", "reveal": "silent" }
+    }
+  ]
+}

@@ -14,6 +14,7 @@ npm run build    # type-check, bundle to dist/, then pre-render the page into di
 npm run lint     # ESLint over the repo
 npm run preview  # serve the built dist/ locally
 npx tsc -b       # type-check only
+npm run check:domains  # live check of the domain redirects; fails until launch
 ```
 
 No test runner is set up. `vite` alone does not type-check, so type errors only surface in `npm run build` or `npx tsc -b`.
@@ -21,7 +22,7 @@ No test runner is set up. `vite` alone does not type-check, so type errors only 
 ## Decisions
 
 - **Static site, no backend.** Features that need a server (contact form, booking) must use a link or a hosted third-party service. `VITE_*` environment variables end up in the public bundle.
-- **`iguanadenstudios.com` is the canonical domain.** The `.ai` and `.net` domains are to be permanent redirects to it, configured at the host or registrar. They are not separate apps.
+- **`iguanadenstudios.com` is the canonical domain.** The `.ai` and `.net` domains are to be permanent redirects to it, configured at the host or registrar. They are not separate apps. See `docs/domains.md` for the launch order.
 - **Lowercase project names.** The folder and npm package are lowercase; only the GitHub repo is `IguanaDenStudios`.
 - **Cyberpunk colors, enterprise restraint.** The palette comes from the owner's Apoth Toxikk Neon V2 editor theme. No glitch text, scanlines, flicker or hacker jargon.
 - **Keep the public copy conservative.** No phone number, no details of classified work, and no client deal information.

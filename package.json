@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check:domains": "node scripts/check-domains.mjs"
   },
   "dependencies": {
     "@fontsource/chakra-petch": "^5.3.1",
