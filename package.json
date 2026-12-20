@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
-    "check:domains": "node scripts/check-domains.mjs"
+    "check:domains": "node scripts/check-domains.mjs",
+    "preview-image": "node scripts/make-preview-image.mjs"
   },
   "dependencies": {
     "@fontsource/chakra-petch": "^5.3.1",
